@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo Cáo Dự Án Khuôn 2026 — Executive Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/chart-system.css">
+  <link rel="stylesheet" href="css/mold-dashboard.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="js/shared-data.js"></script>
+  <script src="js/chart-system.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-brand">
+          <div class="brand-icon"><i data-lucide="layout-dashboard"></i></div>
+          <div class="logo-text">
+            <div class="brand-title">Mold BI 2026</div>
+            <div class="brand-subtitle">Executive Report</div>
+          </div>
+        </a>
+        <button class="toggle-sidebar-btn" id="toggle-sidebar-btn" title="Thu gọn menu" aria-label="Thu gọn menu">
+          <i data-lucide="chevron-left"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-content">
+        <div>
+          <div class="nav-category">Tổng Quan</div>
+          <ul class="nav-list">
+            <li>
+              <a href="index.html" class="nav-item active">
+                <i data-lucide="layout-grid"></i>
+                <span class="nav-label">Dashboard Điều Hành</span>
+                <span class="badge-pill badge-blue">6 Biểu Đồ</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nav-category">Phân Tích Chuyên Sâu</div>
+          <ul class="nav-list">
+            <li>
+              <a href="pages/chart-monthly-trend.html" class="nav-item">
+                <i data-lucide="trending-up"></i>
+                <span class="nav-label">Tiến Độ Tháng 2022–2026</span>
+                <span class="badge-pill badge-blue">Combo</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-factory-bu.html" class="nav-item">
+                <i data-lucide="factory"></i>
+                <span class="nav-label">Xưởng VN / DG & BU</span>
+                <span class="badge-pill badge-green">Stack</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-project-status.html" class="nav-item">
+                <i data-lucide="pie-chart"></i>
+                <span class="nav-label">Trạng Thái Dự Án</span>
+                <span class="badge-pill badge-purple">Donut</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-quality-kpi.html" class="nav-item">
+                <i data-lucide="target"></i>
+                <span class="nav-label">KPI Chất Lượng & Hạn</span>
+                <span class="badge-pill badge-green">Gauge</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-project-ranking.html" class="nav-item">
+                <i data-lucide="award"></i>
+                <span class="nav-label">Xếp Hạng Dự Án</span>
+                <span class="badge-pill badge-blue">Rank</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-mod-reasons.html" class="nav-item">
+                <i data-lucide="wrench"></i>
+                <span class="nav-label">Nguyên Nhân Sửa Khuôn</span>
+                <span class="badge-pill badge-purple">Stack</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nav-category">Dữ Liệu Chi Tiết</div>
+          <ul class="nav-list">
+            <li>
+              <a href="pages/table-excel-data.html" class="nav-item">
+                <i data-lucide="table-2"></i>
+                <span class="nav-label">Bảng Dữ Liệu 5 Sheet</span>
+                <span class="badge-pill badge-green">Excel</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar">7R</div>
+        <div class="sidebar-user-info">
+          <div class="user-name">7. Report</div>
+          <div class="user-role">Số liệu chốt 12/09/2026</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-title-box">
+            <h1>Báo Cáo Tổng Hợp Dự Án Khuôn 2026</h1>
+            <div class="page-breadcrumb">
+              <span>2026新项目情况汇总 updated 20261003.xlsx</span>
+              <span>·</span>
+              <span class="current">Tổng quan điều hành</span>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="source-badge"><i data-lucide="calendar"></i>Nội dung Sheet "2026": 12/09/2026</span>
+          <a href="pages/table-excel-data.html" class="btn btn-white btn-sm">
+            <i data-lucide="table-2"></i>Xem 5 Sheet
+          </a>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-export-xlsx">
+            <i data-lucide="download"></i>Xuất Excel
+          </button>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <!-- FILTER BAR -->
+        <section class="filter-card" aria-label="Bộ lọc dữ liệu">
+          <div class="filter-left">
+            <div class="filter-group">
+              <span class="filter-label">Khách hàng</span>
+              <select id="filter-customer" class="custom-select"><option value="ALL">Tất cả BU</option></select>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">Trạng thái</span>
+              <select id="filter-status" class="custom-select"><option value="ALL">Tất cả</option></select>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">Loại khuôn</span>
+              <select id="filter-type" class="custom-select">
+                <option value="ALL">Tất cả</option>
+                <option value="新模">New · 新模</option>
+                <option value="复制">DT · 复制</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">Xưởng</span>
+              <select id="filter-factory" class="custom-select">
+                <option value="ALL">VN + DG</option>
+                <option value="VN">Có làm tại VN</option>
+                <option value="DG">Có làm tại DG</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-right">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="filter-search" class="search-input" placeholder="Tìm dự án, kỹ sư...">
+            </div>
+            <button type="button" class="btn btn-white btn-sm" id="btn-reset-filters">
+              <i data-lucide="rotate-ccw"></i>Đặt lại
+            </button>
+          </div>
+        </section>
+
+        <!-- 4 KPI CARDS -->
+        <section class="kpi-grid" aria-label="Chỉ số KPI tổng quan">
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Tổng Số Bộ Khuôn 2026</span>
+              <span class="kpi-icon"><i data-lucide="layers"></i></span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-total-sets">122</span>
+              <span class="kpi-unit">bộ khuôn</span>
+            </div>
+            <div class="kpi-foot" id="kpi-total-meta"></div>
+          </article>
+
+          <article class="kpi-card kpi-card--teal">
+            <div class="kpi-head">
+              <span class="kpi-label">Cơ Cấu New / DT (Sheet 2026)</span>
+              <span class="kpi-icon"><i data-lucide="git-branch"></i></span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-new-dt">49 / 73</span>
+              <span class="kpi-unit">bộ</span>
+            </div>
+            <div class="kpi-foot" id="kpi-new-dt-meta"></div>
+          </article>
+
+          <article class="kpi-card kpi-card--amber">
+            <div class="kpi-head">
+              <span class="kpi-label">Tỷ Lệ T0 Đúng Hạn (TB)</span>
+              <span class="kpi-icon"><i data-lucide="check-circle-2"></i></span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-mp-t0">95%</span>
+              <span class="kpi-unit">T0 On-time</span>
+            </div>
+            <div class="kpi-foot" id="kpi-mp-meta"></div>
+          </article>
+
+          <article class="kpi-card kpi-card--rose">
+            <div class="kpi-head">
+              <span class="kpi-label">Tổng Lượt Sửa Khuôn 2026</span>
+              <span class="kpi-icon"><i data-lucide="wrench"></i></span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-mod-total">142</span>
+              <span class="kpi-unit">lượt sửa</span>
+            </div>
+            <div class="kpi-foot" id="kpi-mod-meta"></div>
+          </article>
+        </section>
+
+        <!-- 6 CORE CHARTS BENTO GRID -->
+        <section class="mold-bento-grid" aria-label="6 biểu đồ phân tích cốt lõi">
+          <!-- 1. Monthly Trend Combo -->
+          <article class="mold-card span-7">
+            <div class="mold-card__head">
+              <div>
+                <h2 class="mold-card__title">Tiến Độ Mở Khuôn Theo Tháng & Lũy Kế</h2>
+                <p class="mold-card__sub">Chuyển đổi linh hoạt giữa Sheet "2026" (122 bộ), Sheet 1 / by BU (115 bộ) & lịch sử 2024–2026</p>
+              </div>
+              <div class="mold-card__actions">
+                <div class="mini-tabs">
+                  <button type="button" class="mini-tab active" data-monthly-mode="2026_S5">Sheet 2026</button>
+                  <button type="button" class="mini-tab" data-monthly-mode="2026_S1">Sheet 1</button>
+                  <button type="button" class="mini-tab" data-monthly-mode="COMPARE">24–26</button>
+                </div>
+                <button type="button" class="btn-detail-link" data-open-page="pages/chart-monthly-trend.html" data-title="Tiến Độ Mở Khuôn Theo Tháng (2022–2026)">
+                  Xem Chi Tiết <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+            <div id="chart-monthly" class="mold-chart-box"></div>
+            <div id="legend-monthly"></div>
+          </article>
+
+          <!-- 2. Project Status Donut -->
+          <article class="mold-card span-5">
+            <div class="mold-card__head">
+              <div>
+                <h2 class="mold-card__title">Cơ Cấu Trạng Thái Dự Án 2026</h2>
+                <p class="mold-card__sub">Phân bổ theo số bộ khuôn & số dự án (Sheet "2026")</p>
+              </div>
+              <div class="mold-card__actions">
+                <button type="button" class="btn-detail-link" data-open-page="pages/chart-project-status.html" data-title="Cơ Cấu Trạng Thái 37 Dự Án Năm 2026">
+                  Xem Chi Tiết <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+            <div id="chart-status" class="mold-chart-box"></div>
+            <div id="legend-status"></div>
+          </article>
+
+          <!-- 3. Factory VN vs DG by BU -->
+          <article class="mold-card span-7">
+            <div class="mold-card__head">
+              <div>
+                <h2 class="mold-card__title">Phân Bổ Xưởng Việt Nam (VN) vs Đông Quản (DG)</h2>
+                <p class="mold-card__sub" id="sub-factory">Sheet "2026" — Tổng 122 bộ</p>
+              </div>
+              <div class="mold-card__actions">
+                <div class="mini-tabs">
+                  <button type="button" class="mini-tab active" data-factory-mode="SHEET5">Sheet 2026</button>
+                  <button type="button" class="mini-tab" data-factory-mode="BYBU">by BU</button>
+                </div>
+                <button type="button" class="btn-detail-link" data-open-page="pages/chart-factory-bu.html" data-title="Phân Bổ Xưởng VN/DG & New/DT Theo Khách Hàng">
+                  Xem Chi Tiết <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+            <div id="chart-factory" class="mold-chart-box"></div>
+            <div id="legend-factory"></div>
+          </article>
+
+          <!-- 4. Quality & On-time Radial KPI -->
+          <article class="mold-card span-5">
+            <div class="mold-card__head">
+              <div>
+                <h2 class="mold-card__title">Chỉ Số Đúng Hạn & Chất Lượng FAI</h2>
+                <p class="mold-card__sub">Trung bình theo dòng tổng R41 (K41, L41, Q41, S41)</p>
+              </div>
+              <div class="mold-card__actions">
+                <button type="button" class="btn-detail-link" data-open-page="pages/chart-quality-kpi.html" data-title="Chỉ Số Chất Lượng & So Sánh 2024–2026">
+                  Xem Chi Tiết <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+            <div id="chart-quality" class="mold-chart-box"></div>
+            <div id="legend-quality"></div>
+          </article>
+
+          <!-- 5. Top Projects Ranking -->
+          <article class="mold-card span-6">
+            <div class="mold-card__head">
+              <div>
+                <h2 class="mold-card__title">Top 10 Dự Án Nổi Bật</h2>
+                <p class="mold-card__sub">Xếp hạng theo quy mô khuôn, sửa đổi hoặc cột T (试模)</p>
+              </div>
+              <div class="mold-card__actions">
+                <div class="mini-tabs">
+                  <button type="button" class="mini-tab active" data-ranking-mode="qty">Số bộ</button>
+                  <button type="button" class="mini-tab" data-ranking-mode="mod">Sửa đổi</button>
+                  <button type="button" class="mini-tab" data-ranking-mode="trial">Cột T</button>
+                </div>
+                <button type="button" class="btn-detail-link" data-open-page="pages/chart-project-ranking.html" data-title="Xếp Hạng Toàn Bộ Dự Án 2026">
+                  Xem Chi Tiết <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+            <div id="chart-ranking" class="mold-chart-box"></div>
+          </article>
+
+          <!-- 6. Modification Reasons Breakdown -->
+          <article class="mold-card span-6">
+            <div class="mold-card__head">
+              <div>
+                <h2 class="mold-card__title">Cơ Cấu Nguyên Nhân Sửa Khuôn</h2>
+                <p class="mold-card__sub">Xưởng khuôn (17) · Kỹ thuật (30*) · Khác (5) · Khách hàng (27)</p>
+              </div>
+              <div class="mold-card__actions">
+                <button type="button" class="btn-detail-link" data-open-page="pages/chart-mod-reasons.html" data-title="Phân Tích Nguyên Nhân Sửa Khuôn 2026">
+                  Xem Chi Tiết <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+            <div id="chart-modreason" class="mold-chart-box"></div>
+            <div id="legend-modreason"></div>
+          </article>
+        </section>
+
+        <!-- DATA AUDIT TRANSPARENCY STRIP -->
+        <section aria-label="Ghi chú kiểm toán nội bộ">
+          <div class="audit-strip" id="audit-notes-wrap"></div>
+        </section>
+
+        <!-- LIVE PROJECTS TABLE -->
+        <section class="mold-card">
+          <div class="mold-card__head">
+            <div>
+              <h2 class="mold-card__title">Danh Sách Chi Tiết Dự Án 2026 (Sheet "2026")</h2>
+              <p class="mold-card__sub">Dữ liệu đồng bộ trực tiếp theo bộ lọc phía trên</p>
+            </div>
+            <div class="mold-card__actions">
+              <span class="kpi-chip kpi-chip--blue" id="table-count-badge">37 / 37 dự án</span>
+              <a href="pages/table-excel-data.html" class="btn-detail-link">Mở Full Grid 5 Sheet <i data-lucide="arrow-up-right"></i></a>
+            </div>
+          </div>
+          <div class="mold-table-wrap">
+            <table class="mold-table">
+              <thead>
+                <tr>
+                  <th class="center">STT</th>
+                  <th>Dự Án</th>
+                  <th>Khách Hàng</th>
+                  <th>Kỹ Sư</th>
+                  <th class="num">Tổng</th>
+                  <th class="num">DG</th>
+                  <th class="num">VN</th>
+                  <th class="center">Loại</th>
+                  <th class="center">Kick-off</th>
+                  <th class="center">Trạng Thái</th>
+                  <th class="num">T0 OT</th>
+                  <th class="num">FAI</th>
+                  <th class="num">Sửa</th>
+                  <th class="num">KH TM</th>
+                  <th class="num">Cột T</th>
+                  <th class="center">Đóng DA</th>
+                </tr>
+              </thead>
+              <tbody id="overview-table-body"></tbody>
+              <tfoot id="overview-table-foot"></tfoot>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL PREVIEW FOR 2-TIER DETAIL PAGES -->
+  <dialog class="idx-dialog" id="detail-dialog">
+    <div class="idx-dialog__bar">
+      <div class="idx-dialog__title" id="detail-title">Chi tiết phân tích</div>
+      <div class="idx-dialog__actions">
+        <a href="#" id="detail-open-full" class="btn btn-white btn-sm" target="_top">
+          <i data-lucide="external-link"></i>Mở toàn màn hình
+        </a>
+        <button type="button" class="idx-dialog__close" id="detail-close" aria-label="Đóng">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+    </div>
+    <iframe id="detail-frame" class="idx-dialog__frame" title="Chi tiết biểu đồ"></iframe>
+  </dialog>
+
+  <script src="js/mold-dashboard.js"></script>
+</body>
+</html>

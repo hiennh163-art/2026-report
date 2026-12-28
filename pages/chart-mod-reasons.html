@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân Tích Nguyên Nhân Sửa Khuôn 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/chart-system.css">
+  <link rel="stylesheet" href="../css/mold-dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+  <script src="../js/chart-system.js"></script>
+</head>
+<body>
+  <header class="detail-topbar">
+    <div class="detail-title-wrap">
+      <h1>Phân Tích Nguyên Nhân Sửa Khuôn 2026</h1>
+      <p>*Ô O41 trong Excel lưu dạng text "=SUM(O3:O19)" — tổng đúng của cột Kỹ thuật (O3:O39) là 30</p>
+    </div>
+    <a href="../index.html" class="btn btn-white btn-sm btn-back-home"><i data-lucide="arrow-left"></i>Quay về Tổng Quan</a>
+  </header>
+  <main class="page-body">
+    <div id="detail-stats"></div>
+    <div class="mold-bento-grid">
+      <section class="mold-card span-5">
+        <h2 class="mold-card__title">Tỷ Trọng Phân Loại (Tổng Cột M = 142)</h2>
+        <div id="donut-chart" class="mold-chart-box mold-chart-box--tall"></div>
+        <div id="donut-legend"></div>
+      </section>
+      <section class="mold-card span-7">
+        <h2 class="mold-card__title">Top 12 Dự Án Có Tách Nguyên Nhân & KH改模</h2>
+        <div id="stack-chart" class="mold-chart-box mold-chart-box--tall"></div>
+      </section>
+    </div>
+    <section class="mold-card">
+      <h2 class="mold-card__title">Bảng Chi Tiết Sửa Khuôn & Khách Hàng改模</h2>
+      <div class="mold-table-wrap">
+        <table class="mold-table">
+          <thead>
+            <tr>
+              <th>Dự án</th><th>Khách hàng</th><th>Kỹ sư</th>
+              <th class="num">Tổng sửa</th><th class="num">Xưởng khuôn</th><th class="num">Kỹ thuật</th><th class="num">Khác</th>
+              <th class="num">Đúng hạn sửa</th><th class="num">KH改模</th><th class="num">KH đúng hạn</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="../js/chart-mod-reasons.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+/**
+ * shared-data.js — Dữ liệu thật 100% trích xuất từ:
+ * d:\AGENT SUPPORT\7. Report\2026新项目情况汇总 updated 20261003.xlsx
+ * (Cập nhật nội dung Sheet "2026": 2026-12-09 | File lưu: 2026-12-17)
+ */
+const MoldDataset = {
+  meta: {
+    sourceFile: '2026新项目情况汇总 updated 20261003.xlsx',
+    contentDate: '2026-12-09',
+    fileModified: '2026-12-17',
+    sheet1UpdatedNote: 'updated 20261103',
+    sheet2HeaderNote: '10/2026',
+    generatedAt: '2026-12-28'
+  },
+  months: ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'],
+  // Sheet 5 "2026" — Dữ liệu chi tiết 37 dự án (Tổng = 122 bộ: DG=32, VN=90; 新模=49, 复制=73)
+  summary2026: {
+    projectCount: 37,
+    totalSets: 122,
+    dgSets: 32,
+    vnSets: 90,
+    newSets: 49,
+    dtSets: 73,
+    modTotal: 142,
+    modMoldRoom: 17,
+    modEngActual: 30,
+    modEngFormulaInExcel: 'TEXT "=SUM(O3:O19)" (chưa tính)',
+    modOther: 5,
+    custTmTotal: 27,
+    trialColTTotal: 264,
+    // Averages matching Excel Row 41 cached values (K41=95%, L41=73%, Q41=99%, S41=98%)
+    t0OnTimeAvg: 95,
+    t0FaiAvg: 73,
+    modOnTimeAvg: 99,
+    custTmOnTimeAvg: 98,
+    closedProjects: 10
+  },
+  // Sheet 1 "TOTAL NT status (3)" — Xu hướng theo tháng (2022–2026) & lịch sử theo năm
+  historicalYearly: [
+    { year: '2022', totalSets: null, closed: null, pending: null, newQty: null, newOnTimeRate: null, faiPassRate: null, dtQty: null, dtLeadtimeRate: null, dtFaiOnTimeRate: null, monthlyTotal: 13, buTotal: 20 },
+    { year: '2023', totalSets: null, closed: null, pending: null, newQty: null, newOnTimeRate: null, faiPassRate: null, dtQty: null, dtLeadtimeRate: null, dtFaiOnTimeRate: null, monthlyTotal: 71, buTotal: 69 },
+    { year: '2024', totalSets: 153, closed: null, pending: null, newQty: 105, newOnTimeRate: 95, faiPassRate: 71, dtQty: 48, dtLeadtimeRate: 97, dtFaiOnTimeRate: 96, monthlyTotal: 116, buTotal: 98 },
+    { year: '2025', totalSets: 101, closed: 101, pending: 0, newQty: 84, newOnTimeRate: 46, faiPassRate: 86, dtQty: 17, dtLeadtimeRate: 16, dtFaiOnTimeRate: 41, monthlyTotal: 101, buTotal: 101 },
+    { year: '2026', totalSets: 122, closed: 10, pending: 27, newQty: 49, newOnTimeRate: 95, faiPassRate: 73, dtQty: 73, dtLeadtimeRate: 99, dtFaiOnTimeRate: 98, monthlyTotal: 115, buTotal: 114 }
+  ],
+  monthlyByYear: {
+    '2022': [0, 0, 0, 0, 0, 3, 10, 0, 0, 0, 0, 0],
+    '2023': [0, 0, 2, 0, 9, 4, 9, 14, 5, 1, 13, 14],
+    '2024': [0, 0, 0, 14, 24, 1, 5, 3, 14, 35, 19, 1],
+    '2025': [1, 8, 14, 1, 11, 9, 8, 28, 13, 0, 7, 1],
+    '2026_S1': [3, 30, 0, 2, 1, 6, 6, 17, 27, 22, 1, 0], // Tổng Sheet 1 & Sheet 2 Bảng 2 = 115
+    '2026_S5': [2, 31, 0, 2, 1, 10, 4, 15, 30, 18, 6, 3] // Tổng Sheet 5 "2026" = 122
+  },
+  // Sheet 1 bảng khách hàng theo năm (Row 25–29)
+  customerByYear: [
+    { year: '2022', OP: 0, MIL: 16, CPT: 0, FC: 4, Other: 0, total: 20 },
+    { year: '2023', OP: 16, MIL: 8, CPT: 6, FC: 27, Other: 12, total: 69 },
+    { year: '2024', OP: 36, MIL: 7, CPT: 20, FC: 22, Other: 13, total: 98 },
+    { year: '2025', OP: 17, MIL: 2, CPT: 27, FC: 2, Other: 53, total: 101 },
+    { year: '2026', OP: 47, MIL: 8, CPT: 7, FC: 26, Other: 26, total: 114 }
+  ],
+  // Sheet 2 "by BU" (header 10/2026) — Bảng 1 (VN/DG, New/DT) = 114 | Bảng 2 (Tháng) = 115
+  byBU: {
+    table1: [
+      { bu: 'OP', vn: 37, dg: 10, newQty: 27, dtQty: 20, total: 47 },
+      { bu: 'CPT', vn: 5, dg: 2, newQty: 5, dtQty: 2, total: 7 },
+      { bu: 'FC', vn: 18, dg: 8, newQty: 24, dtQty: 2, total: 26 },
+      { bu: 'MIL', vn: 8, dg: 0, newQty: 0, dtQty: 8, total: 8 },
+      { bu: 'Khác (Other)', vn: 13, dg: 13, newQty: 26, dtQty: 0, total: 26 }
+    ],
+    table1Total: { vn: 81, dg: 33, newQty: 82, dtQty: 32, total: 114 },
+    monthlyByBU: {
+      OP:    [2, 0, 0, 2, 1, 4, 2, 2, 18, 16, 0, 0],
+      CPT:   [0, 0, 0, 0, 0, 0, 4, 2, 0, 1, 0, 0],
+      MIL:   [0, 2, 0, 0, 0, 0, 0, 4, 1, 1, 1, 0],
+      FC:    [0, 24, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0],
+      Other: [1, 4, 0, 0, 0, 0, 0, 9, 8, 4, 0, 0]
+    },
+    cumulative: [3, 33, 33, 35, 36, 42, 48, 65, 92, 114, null, null]
+  },
+  // Sheet 3 "TM Status" — 2024: 105 sets (2026 trống hoàn toàn trong file nguồn)
+  tmStatus: {
+    y2024Total: 105,
+    y2026Status: 'Trống 100% trong sheet "TM Status" (dữ liệu sửa khuôn 2026 hiện lấy từ Sheet "2026": 142 lượt sửa, 27 lần khách hàng改模)'
+  },
+  // Sheet 4 "TOTAL NT status (2)" [Hidden] — Chi tiết BU 2022–2024
+  hiddenHistoryBU: {
+    '2022': { total: 24, MIL: 16, FC: 4, note: 'Sheet ẩn: Row 30 tổng = 24 (MIL 20? 3+10+7=20 + FC 4)' },
+    '2023': { total: 61, MIL: 5, OP: 25, FC: 31, note: 'Thiếu nhiều ngày bắt đầu khuôn' },
+    '2024': { total: 128, OP: 66, CPT: 31, FC: 25, MIL: 6 }
+  },
+  // Lưu ý kiểm toán nội bộ ngay trong file Excel gốc
+  auditNotes: [
+    { level: 'high', title: 'Lệch phân loại New / DT ngay trong file', detail: 'Sheet "by BU" ghi New = 82 / DT = 32 (71,9% New, tổng 114), còn Sheet "2026" ghi 新模 = 49 / 复制 = 73 (40,2% New, tổng 122). Dashboard hiển thị đúng từng sheet khi chuyển nguồn.' },
+    { level: 'high', title: 'Lỗi ô O41 (Sửa khuôn - Kỹ thuật)', detail: 'Ô O41 lưu dạng chuỗi văn bản "=SUM(O3:O19)" nên Excel không tính toán. Giá trị thực tế tính đúng từ cột O (O3:O39) là 30.' },
+    { level: 'medium', title: 'Lệch 1 bộ & liên kết ngoài ở Sheet 1 & 2', detail: 'Sheet 1: tổng theo tháng = 115 nhưng theo khách hàng = 114; ô C20 dùng liên kết file ngoài [1]2026; ô L15 cộng lẫn năm 2026 vào tổng 2022–2025. Sheet 2: MIL = 8 (Bảng 1) vs 9 (Bảng 2).' },
+    { level: 'medium', title: 'Sheet "TM Status" trống & đơn vị cột T', detail: 'Sheet 3 "TM Status" chưa nhập số liệu năm 2026. Cột T (试模总工时, tổng 264) có giá trị sát số lần thử khuôn.' }
+  ],
+  // 37 dự án chi tiết từ Sheet 5 "2026"
+  projects: [{"row":3,"seq":2,"project":"FAN 4","customer":"SEB","customerRaw":"SEB","engineer":"Wen gong","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"新模","kickoffDate":"2026-02-26","kickoffMonth":2,"status":"MP","t0OnTime":98,"t0FaiRate":86,"modTotal":0,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":1,"custTmOnTime":100,"trialHoursCol":2,"avgTrials":null,"closedDate":"2026-06-01"},{"row":4,"seq":1,"project":"TR2500852","customer":"OP","customerRaw":"OP","engineer":"Wen gong","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"复制","kickoffDate":"2026-05-23","kickoffMonth":5,"status":"MP","t0OnTime":100,"t0FaiRate":98,"modTotal":1,"modMoldRoom":null,"modEng":null,"modOther":1,"modOnTime":100,"custTmCount":0,"custTmOnTime":null,"trialHoursCol":2,"avgTrials":null,"closedDate":"2026-07-08"},{"row":5,"seq":3,"project":"Q20365","customer":"MIL","customerRaw":"MIl","engineer":"Wen gong","totalQty":2,"dgQty":0,"vnQty":2,"moldType":"复制","kickoffDate":"2026-02-26","kickoffMonth":2,"status":"MP","t0OnTime":100,"t0FaiRate":75,"modTotal":4,"modMoldRoom":4,"modEng":0,"modOther":0,"modOnTime":100,"custTmCount":0,"custTmOnTime":null,"trialHoursCol":10,"avgTrials":null,"closedDate":"2026-07-23"},{"row":6,"seq":4,"project":"TR2600391","customer":"OP","customerRaw":"OP","engineer":"Zhou Gong","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"复制","kickoffDate":"2026-04-28","kickoffMonth":4,"status":"MP","t0OnTime":100,"t0FaiRate":69,"modTotal":2,"modMoldRoom":0,"modEng":2,"modOther":0,"modOnTime":100,"custTmCount":0,"custTmOnTime":null,"trialHoursCol":4,"avgTrials":null,"closedDate":"2026-07-22"},{"row":7,"seq":5,"project":"TR2500579","customer":"OP","customerRaw":"OP","engineer":"Sunny","totalQty":2,"dgQty":1,"vnQty":1,"moldType":"复制","kickoffDate":"2026-01-19","kickoffMonth":1,"status":"MP","t0OnTime":96,"t0FaiRate":84,"modTotal":4,"modMoldRoom":3,"modEng":1,"modOther":null,"modOnTime":98,"custTmCount":0,"custTmOnTime":null,"trialHoursCol":7,"avgTrials":null,"closedDate":"2026-09-15"},{"row":8,"seq":8,"project":"TR25001161","customer":"OP","customerRaw":"OP","engineer":"Sunny","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"新模","kickoffDate":"2026-04-22","kickoffMonth":4,"status":"MP","t0OnTime":99,"t0FaiRate":82,"modTotal":7,"modMoldRoom":null,"modEng":7,"modOther":null,"modOnTime":95,"custTmCount":1,"custTmOnTime":97,"trialHoursCol":9,"avgTrials":null,"closedDate":"2026-10-27"},{"row":9,"seq":17,"project":"Q20543","customer":"MIL","customerRaw":"MIL","engineer":"Jerry","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"复制","kickoffDate":"2026-08-12","kickoffMonth":8,"status":"PP","t0OnTime":100,"t0FaiRate":100,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":1,"avgTrials":null,"closedDate":"2026-09-30"},{"row":10,"seq":12,"project":"TR2600501","customer":"OP","customerRaw":"OP","engineer":"Sunny","totalQty":2,"dgQty":1,"vnQty":1,"moldType":"复制","kickoffDate":"2026-06-23","kickoffMonth":6,"status":"MP","t0OnTime":97,"t0FaiRate":70,"modTotal":8,"modMoldRoom":1,"modEng":7,"modOther":null,"modOnTime":95,"custTmCount":1,"custTmOnTime":95,"trialHoursCol":10,"avgTrials":null,"closedDate":"2026-11-30"},{"row":11,"seq":10,"project":"TR2400035","customer":"OP","customerRaw":"OP","engineer":"Zhou Gong","totalQty":2,"dgQty":0,"vnQty":2,"moldType":"复制","kickoffDate":"2026-06-06","kickoffMonth":6,"status":"MP","t0OnTime":100,"t0FaiRate":92,"modTotal":8,"modMoldRoom":2,"modEng":2,"modOther":4,"modOnTime":98,"custTmCount":0,"custTmOnTime":null,"trialHoursCol":10,"avgTrials":null,"closedDate":"2026-11-13"},{"row":12,"seq":14,"project":"Q20535","customer":"MIL","customerRaw":"MIL","engineer":"Jerry","totalQty":2,"dgQty":0,"vnQty":2,"moldType":"复制","kickoffDate":"2026-07-30","kickoffMonth":7,"status":"QB","t0OnTime":100,"t0FaiRate":0,"modTotal":6,"modMoldRoom":4,"modEng":2,"modOther":null,"modOnTime":100,"custTmCount":0,"custTmOnTime":null,"trialHoursCol":8,"avgTrials":null,"closedDate":"2026-11-02"},{"row":13,"seq":7,"project":"SV061","customer":"FC","customerRaw":"FC","engineer":"Feng gong / Wen gong","totalQty":24,"dgQty":8,"vnQty":16,"moldType":"新模","kickoffDate":"2026-02-06","kickoffMonth":2,"status":"MP","t0OnTime":97,"t0FaiRate":77,"modTotal":57,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":20,"custTmOnTime":null,"trialHoursCol":108,"avgTrials":null,"closedDate":""},{"row":14,"seq":11,"project":"SV061","customer":"FC","customerRaw":"FC","engineer":"Feng gong / Wen gong","totalQty":2,"dgQty":0,"vnQty":2,"moldType":"复制","kickoffDate":"2026-06-16","kickoffMonth":6,"status":"MP","t0OnTime":98,"t0FaiRate":88,"modTotal":5,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":0,"custTmOnTime":null,"trialHoursCol":8,"avgTrials":null,"closedDate":""},{"row":15,"seq":18,"project":"TR2600457 ( TTi DT)","customer":"OP","customerRaw":"OP","engineer":"Zhou Gong","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"复制","kickoffDate":"2026-08-24","kickoffMonth":8,"status":"MP","t0OnTime":100,"t0FaiRate":83,"modTotal":1,"modMoldRoom":1,"modEng":null,"modOther":null,"modOnTime":100,"custTmCount":0,"custTmOnTime":null,"trialHoursCol":2,"avgTrials":null,"closedDate":""},{"row":16,"seq":15,"project":"TR2500634","customer":"OP","customerRaw":"OP","engineer":"Sunny","totalQty":2,"dgQty":0,"vnQty":2,"moldType":"新模","kickoffDate":"2026-07-24","kickoffMonth":7,"status":"MP","t0OnTime":97,"t0FaiRate":57,"modTotal":7,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":1,"custTmOnTime":null,"trialHoursCol":10,"avgTrials":null,"closedDate":""},{"row":17,"seq":9,"project":"D056","customer":"KA","customerRaw":"KA","engineer":"Feng gong","totalQty":4,"dgQty":1,"vnQty":3,"moldType":"新模","kickoffDate":"2026-02-02","kickoffMonth":2,"status":"QB","t0OnTime":98,"t0FaiRate":77,"modTotal":10,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":1,"custTmOnTime":null,"trialHoursCol":17,"avgTrials":null,"closedDate":""},{"row":18,"seq":16,"project":"Q20473","customer":"MIL","customerRaw":"MIL","engineer":"Jerry","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"复制","kickoffDate":"2026-08-11","kickoffMonth":8,"status":"QB","t0OnTime":100,"t0FaiRate":65,"modTotal":3,"modMoldRoom":null,"modEng":3,"modOther":null,"modOnTime":100,"custTmCount":0,"custTmOnTime":null,"trialHoursCol":4,"avgTrials":null,"closedDate":""},{"row":19,"seq":22,"project":"Q20553","customer":"MIL","customerRaw":"MIL","engineer":"Jerry","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"复制","kickoffDate":"2026-09-03","kickoffMonth":9,"status":"QB","t0OnTime":100,"t0FaiRate":99,"modTotal":2,"modMoldRoom":null,"modEng":1,"modOther":null,"modOnTime":100,"custTmCount":0,"custTmOnTime":null,"trialHoursCol":3,"avgTrials":null,"closedDate":""},{"row":20,"seq":13,"project":"PBLPS01","customer":"CPT","customerRaw":"CPT","engineer":"Sunny","totalQty":4,"dgQty":2,"vnQty":2,"moldType":"新模","kickoffDate":"2026-06-30","kickoffMonth":6,"status":"EB","t0OnTime":99,"t0FaiRate":67,"modTotal":7,"modMoldRoom":2,"modEng":5,"modOther":null,"modOnTime":null,"custTmCount":2,"custTmOnTime":98,"trialHoursCol":14,"avgTrials":null,"closedDate":""},{"row":21,"seq":23,"project":"TR2200637/TR2200638 ( TTi DT)","customer":"OP","customerRaw":"OP","engineer":"Feng gong","totalQty":2,"dgQty":1,"vnQty":1,"moldType":"复制","kickoffDate":"2026-09-19","kickoffMonth":9,"status":"EB","t0OnTime":100,"t0FaiRate":40,"modTotal":2,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":null,"avgTrials":null,"closedDate":""},{"row":22,"seq":24,"project":"TR2601083","customer":"OP","customerRaw":"OP","engineer":"Zhou Yue Zhi","totalQty":8,"dgQty":0,"vnQty":8,"moldType":"复制","kickoffDate":"2026-09-17","kickoffMonth":9,"status":"EB","t0OnTime":66.7,"t0FaiRate":80,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":12,"avgTrials":null,"closedDate":""},{"row":23,"seq":25,"project":"CFP150","customer":"Shark","customerRaw":"Shark","engineer":"Sunny","totalQty":6,"dgQty":5,"vnQty":1,"moldType":"复制","kickoffDate":"2026-08-12","kickoffMonth":8,"status":"EB","t0OnTime":100,"t0FaiRate":80,"modTotal":0,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":2,"avgTrials":null,"closedDate":""},{"row":24,"seq":27,"project":"TR2601105","customer":"OP","customerRaw":"OP","engineer":"Feng gong","totalQty":6,"dgQty":6,"vnQty":0,"moldType":"复制","kickoffDate":"2026-09-22","kickoffMonth":9,"status":"EB","t0OnTime":100,"t0FaiRate":62,"modTotal":1,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":6,"avgTrials":null,"closedDate":""},{"row":25,"seq":19,"project":"TR2600492 ( TTi DT）","customer":"OP","customerRaw":"OP","engineer":"Zhou Gong","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"复制","kickoffDate":"2026-08-17","kickoffMonth":8,"status":"T0-TN","t0OnTime":98,"t0FaiRate":54,"modTotal":3,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":3,"avgTrials":null,"closedDate":""},{"row":26,"seq":20,"project":"C0058168-01","customer":"VEXOS","customerRaw":"VEXOS","engineer":"Sunny","totalQty":3,"dgQty":0,"vnQty":3,"moldType":"新模","kickoffDate":"2026-08-17","kickoffMonth":8,"status":"T0-TN","t0OnTime":96,"t0FaiRate":67,"modTotal":2,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":3,"avgTrials":null,"closedDate":""},{"row":27,"seq":21,"project":"TR2601146 ( RS DT）","customer":"OP","customerRaw":"OP","engineer":"Zhou Yue Zhi","totalQty":2,"dgQty":0,"vnQty":2,"moldType":"复制","kickoffDate":"2026-08-21","kickoffMonth":8,"status":"T0-TN","t0OnTime":98,"t0FaiRate":63,"modTotal":1,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":1,"avgTrials":null,"closedDate":""},{"row":28,"seq":26,"project":"TR2600465 ( RS DT）","customer":"OP","customerRaw":"OP","engineer":"Zhou Yue Zhi","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"复制","kickoffDate":"2026-09-29","kickoffMonth":9,"status":"T0-TN","t0OnTime":90,"t0FaiRate":72,"modTotal":1,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":1,"avgTrials":null,"closedDate":""},{"row":29,"seq":28,"project":"KCL LA341","customer":"Shark","customerRaw":"Shark","engineer":"Sunny/ David","totalQty":8,"dgQty":3,"vnQty":5,"moldType":"复制","kickoffDate":"2026-09-19","kickoffMonth":9,"status":"T0-TN","t0OnTime":70,"t0FaiRate":null,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":null,"avgTrials":null,"closedDate":""},{"row":30,"seq":29,"project":"TR2600462 （ RS DT)","customer":"OP","customerRaw":"OP","engineer":"Zhou Yue Zhi","totalQty":2,"dgQty":0,"vnQty":2,"moldType":"复制","kickoffDate":"2026-10-08","kickoffMonth":10,"status":"T0-TN","t0OnTime":99,"t0FaiRate":83,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":null,"avgTrials":null,"closedDate":""},{"row":31,"seq":30,"project":"TR2600538 （ RS DT)","customer":"OP","customerRaw":"OP","engineer":"Zhou Yue Zhi","totalQty":3,"dgQty":0,"vnQty":3,"moldType":"复制","kickoffDate":"2026-10-08","kickoffMonth":10,"status":"T0-TN","t0OnTime":80,"t0FaiRate":95,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":3,"avgTrials":null,"closedDate":""},{"row":32,"seq":31,"project":"TR2600539 （ RS DT)","customer":"OP","customerRaw":"OP","engineer":"Feng gong","totalQty":7,"dgQty":0,"vnQty":7,"moldType":"复制","kickoffDate":"2026-10-08","kickoffMonth":10,"status":"T0-TN","t0OnTime":70,"t0FaiRate":null,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":null,"avgTrials":null,"closedDate":""},{"row":33,"seq":32,"project":"TR2601296","customer":"OP","customerRaw":"OP","engineer":"Sunny","totalQty":4,"dgQty":0,"vnQty":4,"moldType":"复制","kickoffDate":"2026-09-30","kickoffMonth":9,"status":"EB","t0OnTime":90,"t0FaiRate":null,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":null,"avgTrials":null,"closedDate":""},{"row":34,"seq":33,"project":"Q20554","customer":"MIL","customerRaw":"MIL","engineer":"Jerry","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"复制","kickoffDate":"2026-10-22","kickoffMonth":10,"status":"T0-TN","t0OnTime":98,"t0FaiRate":95,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":null,"avgTrials":null,"closedDate":""},{"row":35,"seq":34,"project":"PBLSV715","customer":"CPT","customerRaw":"CPT","engineer":"Sunny","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"新模","kickoffDate":"2026-10-12","kickoffMonth":10,"status":"T0-TN","t0OnTime":100,"t0FaiRate":40,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":4,"avgTrials":null,"closedDate":""},{"row":36,"seq":35,"project":"GP160","customer":"Shark","customerRaw":"Shark","engineer":"Sunny","totalQty":4,"dgQty":4,"vnQty":0,"moldType":"新模","kickoffDate":"2026-10-10","kickoffMonth":10,"status":"T0-TN","t0OnTime":null,"t0FaiRate":null,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":null,"avgTrials":null,"closedDate":""},{"row":37,"seq":36,"project":"Q20554","customer":"MIL","customerRaw":"MIL","engineer":"Jerry","totalQty":1,"dgQty":0,"vnQty":1,"moldType":"复制","kickoffDate":"2026-11-09","kickoffMonth":11,"status":"T0-TN","t0OnTime":null,"t0FaiRate":null,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":null,"avgTrials":null,"closedDate":""},{"row":38,"seq":37,"project":"ESF5003","customer":"CPT","customerRaw":"CPT","engineer":"Feng gong","totalQty":5,"dgQty":0,"vnQty":5,"moldType":"新模","kickoffDate":"2026-11-20","kickoffMonth":11,"status":"Processing","t0OnTime":null,"t0FaiRate":null,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":null,"avgTrials":null,"closedDate":""},{"row":39,"seq":38,"project":"TR2601423 Q20567","customer":"MIL","customerRaw":"MIL","engineer":"Jerry","totalQty":3,"dgQty":0,"vnQty":3,"moldType":"复制","kickoffDate":"2026-12-05","kickoffMonth":12,"status":"Processing","t0OnTime":null,"t0FaiRate":null,"modTotal":null,"modMoldRoom":null,"modEng":null,"modOther":null,"modOnTime":null,"custTmCount":null,"custTmOnTime":null,"trialHoursCol":null,"avgTrials":null,"closedDate":""}]
+};
+
+// Alias chuẩn theo design_and_data_rules.md — Gán trực tiếp lên window để tương thích ES6 const
+const EnterpriseDataset = MoldDataset;
+window.MoldDataset = MoldDataset;
+window.EnterpriseDataset = MoldDataset;

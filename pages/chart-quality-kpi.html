@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KPI Chất Lượng & So Sánh 2024–2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/chart-system.css">
+  <link rel="stylesheet" href="../css/mold-dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+  <script src="../js/chart-system.js"></script>
+</head>
+<body>
+  <header class="detail-topbar">
+    <div class="detail-title-wrap">
+      <h1>Chỉ Số Chất Lượng, T0 Đúng Hạn & So Sánh 2024–2026</h1>
+      <p>Nguồn: Sheet "2026" (dòng 41) & Sheet "TOTAL NT status (3)" (dòng 7–8)</p>
+    </div>
+    <a href="../index.html" class="btn btn-white btn-sm btn-back-home"><i data-lucide="arrow-left"></i>Quay về Tổng Quan</a>
+  </header>
+  <main class="page-body">
+    <div id="detail-stats"></div>
+    <div class="detail-grid">
+      <section class="mold-card">
+        <h2 class="mold-card__title">Vòng Tròn KPI 2026 (RadialBar)</h2>
+        <div id="detail-chart" class="mold-chart-box mold-chart-box--detail"></div>
+      </section>
+      <section class="mold-card">
+        <h2 class="mold-card__title">So Sánh 2024 – 2025 – 2026</h2>
+        <p class="mold-card__sub">Lưu ý: Tỷ lệ năm 2025 trên Sheet 1 có công thức chia cho tổng B8 (101)</p>
+        <div id="compare-chart" class="mold-chart-box mold-chart-box--tall"></div>
+        <div id="compare-legend"></div>
+      </section>
+    </div>
+    <section class="mold-card">
+      <h2 class="mold-card__title">Chi Tiết T0 On-Time, FAI & Đúng Hạn Sửa Khuôn Từng Dự Án</h2>
+      <div class="mold-table-wrap">
+        <table class="mold-table">
+          <thead>
+            <tr>
+              <th>Dự án</th><th>Khách hàng</th><th>Kỹ sư</th><th class="center">Trạng thái</th>
+              <th class="num">T0 đúng hạn</th><th class="num">T0 FAI đạt</th><th class="num">Sửa đúng hạn</th><th class="num">KH改模 đúng hạn</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="../js/chart-quality-kpi.js"></script>
+</body>
+</html>

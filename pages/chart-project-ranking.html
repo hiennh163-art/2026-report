@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xếp Hạng Toàn Bộ Dự Án 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/chart-system.css">
+  <link rel="stylesheet" href="../css/mold-dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+  <script src="../js/chart-system.js"></script>
+</head>
+<body>
+  <header class="detail-topbar">
+    <div class="detail-title-wrap">
+      <h1>Xếp Hạng Toàn Bộ Dự Án 2026</h1>
+      <p>Top 15 biểu đồ ngang + bảng xếp hạng đầy đủ theo 4 tiêu chí</p>
+    </div>
+    <a href="../index.html" class="btn btn-white btn-sm btn-back-home"><i data-lucide="arrow-left"></i>Quay về Tổng Quan</a>
+  </header>
+  <main class="page-body">
+    <div id="detail-stats"></div>
+    <section class="mold-card">
+      <div class="mold-card__head">
+        <h2 class="mold-card__title">Biểu Đồ Xếp Hạng Top 15</h2>
+        <div class="mini-tabs">
+          <button type="button" class="mini-tab active" data-metric="totalQty">Số bộ khuôn</button>
+          <button type="button" class="mini-tab" data-metric="modTotal">Tổng sửa đổi</button>
+          <button type="button" class="mini-tab" data-metric="custTmCount">KH改模</button>
+          <button type="button" class="mini-tab" data-metric="trialHoursCol">Cột T (试模)</button>
+        </div>
+      </div>
+      <div id="detail-chart" class="mold-chart-box mold-chart-box--detail"></div>
+    </section>
+    <section class="mold-card">
+      <h2 class="mold-card__title">Bảng Xếp Hạng Đầy Đủ</h2>
+      <div class="mold-table-wrap">
+        <table class="mold-table">
+          <thead>
+            <tr>
+              <th class="center">Hạng</th><th>Dự án</th><th>Khách hàng</th><th>Kỹ sư</th>
+              <th class="num">Số bộ</th><th class="num">Tổng sửa</th><th class="num">KH改模</th><th class="num">Cột T</th><th class="center">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="../js/chart-project-ranking.js"></script>
+</body>
+</html>

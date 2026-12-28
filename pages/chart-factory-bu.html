@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân Bổ Xưởng VN/DG & New/DT Theo Khách Hàng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/chart-system.css">
+  <link rel="stylesheet" href="../css/mold-dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+  <script src="../js/chart-system.js"></script>
+</head>
+<body>
+  <header class="detail-topbar">
+    <div class="detail-title-wrap">
+      <h1>Phân Bổ Xưởng VN / DG & Cơ Cấu New / DT Theo Khách Hàng</h1>
+      <p>Đối chiếu trực tiếp giữa Sheet "2026" (122 bộ) và Sheet "by BU" (114 bộ)</p>
+    </div>
+    <a href="../index.html" class="btn btn-white btn-sm btn-back-home"><i data-lucide="arrow-left"></i>Quay về Tổng Quan</a>
+  </header>
+  <main class="page-body">
+    <div id="detail-stats"></div>
+    <div class="detail-grid">
+      <section class="mold-card">
+        <div class="mold-card__head">
+          <div>
+            <h2 class="mold-card__title">Biểu Đồ Cột Chồng Theo BU</h2>
+            <p class="mold-card__sub">Lưu ý: Tỷ lệ New/DT đảo chiều mạnh giữa 2 sheet (82/32 vs 49/73)</p>
+          </div>
+          <div class="mold-card__actions">
+            <div class="mini-tabs">
+              <button type="button" class="mini-tab active" data-source="SHEET5">Sheet 2026</button>
+              <button type="button" class="mini-tab" data-source="BYBU">by BU</button>
+            </div>
+            <div class="mini-tabs">
+              <button type="button" class="mini-tab active" data-dim="FACTORY">VN / DG</button>
+              <button type="button" class="mini-tab" data-dim="TYPE">New / DT</button>
+            </div>
+          </div>
+        </div>
+        <div id="detail-chart" class="mold-chart-box mold-chart-box--detail"></div>
+        <div id="detail-legend"></div>
+      </section>
+      <aside class="mold-card">
+        <h2 class="mold-card__title">Tổng Hợp Theo Khách Hàng</h2>
+        <div class="detail-side-list" id="side-list"></div>
+      </aside>
+    </div>
+    <section class="mold-card">
+      <h2 class="mold-card__title">Bảng Chi Tiết Phân Bổ</h2>
+      <div class="mold-table-wrap">
+        <table class="mold-table">
+          <thead>
+            <tr>
+              <th>Khách hàng (BU)</th><th class="num">VN (CY)</th><th class="num">DG</th>
+              <th class="num">New (新模)</th><th class="num">DT (复制)</th><th class="num">Tổng bộ</th><th class="num">Tỷ trọng</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+          <tfoot id="tbl-foot"></tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="../js/chart-factory-bu.js"></script>
+</body>
+</html>

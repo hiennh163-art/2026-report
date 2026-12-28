@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cơ Cấu Trạng Thái 37 Dự Án Năm 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/chart-system.css">
+  <link rel="stylesheet" href="../css/mold-dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+  <script src="../js/chart-system.js"></script>
+</head>
+<body>
+  <header class="detail-topbar">
+    <div class="detail-title-wrap">
+      <h1>Cơ Cấu Trạng Thái 37 Dự Án Năm 2026</h1>
+      <p>Bấm vào từng trạng thái bên phải (hoặc lát biểu đồ) để lọc danh sách dự án</p>
+    </div>
+    <a href="../index.html" class="btn btn-white btn-sm btn-back-home"><i data-lucide="arrow-left"></i>Quay về Tổng Quan</a>
+  </header>
+  <main class="page-body">
+    <div id="detail-stats"></div>
+    <div class="detail-grid">
+      <section class="mold-card">
+        <h2 class="mold-card__title">Phân Bổ Số Bộ Khuôn Theo Trạng Thái</h2>
+        <div id="detail-chart" class="mold-chart-box mold-chart-box--detail"></div>
+      </section>
+      <aside class="mold-card">
+        <h2 class="mold-card__title">Danh Sách Trạng Thái (Tương Tác 2 Chiều)</h2>
+        <div class="detail-side-list" id="side-list"></div>
+      </aside>
+    </div>
+    <section class="mold-card">
+      <div class="mold-card__head">
+        <div>
+          <h2 class="mold-card__title">Dự Án Theo Trạng Thái Đã Chọn</h2>
+          <p class="mold-card__sub" id="tbl-sub">Toàn bộ 37 dự án</p>
+        </div>
+      </div>
+      <div class="mold-table-wrap">
+        <table class="mold-table">
+          <thead>
+            <tr>
+              <th class="center">STT</th><th>Dự án</th><th>Khách hàng</th><th>Kỹ sư</th>
+              <th class="num">Tổng</th><th class="num">DG</th><th class="num">VN</th>
+              <th class="center">Trạng thái</th><th class="center">Kick-off</th><th class="center">Đóng DA</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="../js/chart-project-status.js"></script>
+</body>
+</html>

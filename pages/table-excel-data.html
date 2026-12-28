@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Dữ Liệu Toàn Bộ 5 Sheet — SheetJS Live Grid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/chart-system.css">
+  <link rel="stylesheet" href="../css/mold-dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+  <script src="../js/chart-system.js"></script>
+</head>
+<body>
+  <header class="detail-topbar">
+    <div class="detail-title-wrap">
+      <h1>Dữ Liệu Nguồn Toàn Bộ 5 Sheet (Live Grid)</h1>
+      <p>2026新项目情况汇总 updated 20261003.xlsx</p>
+    </div>
+    <div class="mold-card__actions">
+      <button type="button" class="btn btn-primary btn-sm" id="btn-export-all"><i data-lucide="download"></i>Xuất Full Excel</button>
+      <a href="../index.html" class="btn btn-white btn-sm btn-back-home"><i data-lucide="arrow-left"></i>Quay về Tổng Quan</a>
+    </div>
+  </header>
+  <main class="page-body">
+    <section class="filter-card">
+      <div class="sheet-tabs">
+        <button type="button" class="sheet-tab active" data-tab="S5">5. 2026 (37 DA)</button>
+        <button type="button" class="sheet-tab" data-tab="S1">1. TOTAL NT status (3)</button>
+        <button type="button" class="sheet-tab" data-tab="S2">2. by BU (10/2026)</button>
+        <button type="button" class="sheet-tab" data-tab="S3">3. TM Status</button>
+        <button type="button" class="sheet-tab" data-tab="S4">4. Hidden 2022–2024</button>
+      </div>
+      <div class="filter-right">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="grid-search" class="search-input" placeholder="Tìm nhanh dự án, kỹ sư...">
+        </div>
+        <span class="kpi-chip kpi-chip--blue" id="row-count">37 dòng</span>
+      </div>
+    </section>
+    <section class="mold-card">
+      <div class="mold-table-wrap" id="grid-wrap"></div>
+    </section>
+  </main>
+  <script src="../js/table-excel-data.js"></script>
+</body>
+</html>
