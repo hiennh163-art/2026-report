@@ -623,6 +623,18 @@
   color: var(--text-primary);
 }
 
+.insight-list li code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #334155;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 5px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
 .insight-target-tag {
   margin-top: auto;
   padding-top: 8px;

@@ -495,7 +495,7 @@
         const url = btn.getAttribute('data-open-page');
         title.textContent = btn.getAttribute('data-title') || 'Chi tiết phân tích';
         fullLink.href = url;
-        frame.src = `${url}?embed=1`;
+        frame.src = `${url}?embed=1&v=20261228-2`;
         dlg.showModal();
         document.body.classList.add('idx-dialog-open');
       });
