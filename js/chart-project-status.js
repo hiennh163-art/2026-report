@@ -100,5 +100,6 @@
     });
 
     renderTable('ALL');
+    if (window.ChartInsights) window.ChartInsights.render('insight-section', 'status');
   });
 })();

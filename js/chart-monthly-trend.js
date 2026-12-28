@@ -118,5 +118,6 @@
     });
     render();
     renderSideAndTable();
+    if (window.ChartInsights) window.ChartInsights.render('insight-section', 'monthly');
   });
 })();

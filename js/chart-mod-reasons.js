@@ -67,5 +67,6 @@
         <td class="num">${p.custTmCount !== null ? p.custTmCount : '—'}</td>
         <td class="num">${p.custTmOnTime !== null ? p.custTmOnTime + '%' : '—'}</td>
       </tr>`).join('');
+    if (window.ChartInsights) window.ChartInsights.render('insight-section', 'mod');
   });
 })();

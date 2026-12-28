@@ -61,5 +61,6 @@
       });
     });
     render();
+    if (window.ChartInsights) window.ChartInsights.render('insight-section', 'ranking');
   });
 })();
