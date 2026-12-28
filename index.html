@@ -12,12 +12,12 @@
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/chart-system.css">
-  <link rel="stylesheet" href="css/mold-dashboard.css?v=20261228-3">
+  <link rel="stylesheet" href="css/mold-dashboard.css?v=20261228-4">
 
   <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="js/shared-data.js"></script>
+  <script src="js/shared-data.js?v=20261228-4"></script>
   <script src="js/chart-system.js"></script>
 </head>
 <body>
@@ -117,7 +117,7 @@
         <div class="user-avatar">7R</div>
         <div class="sidebar-user-info">
           <div class="user-name">7. Report</div>
-          <div class="user-role">Số liệu chốt 12/09/2026</div>
+          <div class="user-role">Chuẩn hóa Yan 1209 · Δ = 0</div>
         </div>
       </div>
     </aside>
@@ -129,14 +129,14 @@
           <div class="page-title-box">
             <h1>Báo Cáo Tổng Hợp Dự Án Khuôn 2026</h1>
             <div class="page-breadcrumb">
-              <span>2026新项目情况汇总 updated 20261003.xlsx</span>
+              <span>2026新项目情况汇总_updated_from_Yan1209_20261228.xlsx</span>
               <span>·</span>
-              <span class="current">Tổng quan điều hành</span>
+              <span class="current">Tổng quan điều hành (Δ = 0)</span>
             </div>
           </div>
         </div>
         <div class="topbar-right">
-          <span class="source-badge"><i data-lucide="calendar"></i>Nội dung Sheet "2026": 12/09/2026</span>
+          <span class="source-badge"><i data-lucide="check-circle-2"></i>128 bộ · 39 DA (Δ = 0)</span>
           <a href="pages/table-excel-data.html" class="btn btn-white btn-sm">
             <i data-lucide="table-2"></i>Xem 5 Sheet
           </a>
@@ -194,7 +194,7 @@
               <span class="kpi-icon"><i data-lucide="layers"></i></span>
             </div>
             <div class="kpi-value-row">
-              <span class="kpi-value" id="kpi-total-sets">122</span>
+              <span class="kpi-value" id="kpi-total-sets">128</span>
               <span class="kpi-unit">bộ khuôn</span>
             </div>
             <div class="kpi-foot" id="kpi-total-meta"></div>
@@ -206,7 +206,7 @@
               <span class="kpi-icon"><i data-lucide="git-branch"></i></span>
             </div>
             <div class="kpi-value-row">
-              <span class="kpi-value" id="kpi-new-dt">49 / 73</span>
+              <span class="kpi-value" id="kpi-new-dt">91 / 37</span>
               <span class="kpi-unit">bộ</span>
             </div>
             <div class="kpi-foot" id="kpi-new-dt-meta"></div>
@@ -244,7 +244,7 @@
             <div class="mold-card__head">
               <div>
                 <h2 class="mold-card__title">Tiến Độ Mở Khuôn Theo Tháng & Lũy Kế</h2>
-                <p class="mold-card__sub">Chuyển đổi linh hoạt giữa Sheet "2026" (122 bộ), Sheet 1 / by BU (115 bộ) & lịch sử 2024–2026</p>
+                <p class="mold-card__sub">Đồng bộ T1–T12 = 127 bộ (+1 Pending Q20584 = 128 bộ) & so sánh 2024–2026</p>
               </div>
               <div class="mold-card__actions">
                 <div class="mini-tabs">
@@ -266,10 +266,10 @@
             <div class="mold-card__head">
               <div>
                 <h2 class="mold-card__title">Cơ Cấu Trạng Thái Dự Án 2026</h2>
-                <p class="mold-card__sub">Phân bổ theo số bộ khuôn & số dự án (Sheet "2026")</p>
+                <p class="mold-card__sub">Phân bổ theo số bộ khuôn & 39 dự án (MP → DFM)</p>
               </div>
               <div class="mold-card__actions">
-                <button type="button" class="btn-detail-link" data-open-page="pages/chart-project-status.html" data-title="Cơ Cấu Trạng Thái 37 Dự Án Năm 2026">
+                <button type="button" class="btn-detail-link" data-open-page="pages/chart-project-status.html" data-title="Cơ Cấu Trạng Thái 39 Dự Án Năm 2026">
                   Xem Chi Tiết <i data-lucide="arrow-up-right"></i>
                 </button>
               </div>
@@ -283,7 +283,7 @@
             <div class="mold-card__head">
               <div>
                 <h2 class="mold-card__title">Phân Bổ Xưởng Việt Nam (VN) vs Đông Quản (DG)</h2>
-                <p class="mold-card__sub" id="sub-factory">Sheet "2026" — Tổng 122 bộ</p>
+                <p class="mold-card__sub" id="sub-factory">Sheet "2026" — Tổng 128 bộ: VN 95 | DG 33</p>
               </div>
               <div class="mold-card__actions">
                 <div class="mini-tabs">
@@ -304,7 +304,7 @@
             <div class="mold-card__head">
               <div>
                 <h2 class="mold-card__title">Chỉ Số Đúng Hạn & Chất Lượng FAI</h2>
-                <p class="mold-card__sub">Trung bình theo dòng tổng R41 (K41, L41, Q41, S41)</p>
+                <p class="mold-card__sub">Trung bình theo dòng tổng R43 (K43, L43, Q43, S43)</p>
               </div>
               <div class="mold-card__actions">
                 <button type="button" class="btn-detail-link" data-open-page="pages/chart-quality-kpi.html" data-title="Chỉ Số Chất Lượng & So Sánh 2024–2026">
@@ -368,7 +368,7 @@
               <p class="mold-card__sub">Dữ liệu đồng bộ trực tiếp theo bộ lọc phía trên</p>
             </div>
             <div class="mold-card__actions">
-              <span class="kpi-chip kpi-chip--blue" id="table-count-badge">37 / 37 dự án</span>
+              <span class="kpi-chip kpi-chip--blue" id="table-count-badge">39 / 39 dự án</span>
               <a href="pages/table-excel-data.html" class="btn-detail-link">Mở Full Grid 5 Sheet <i data-lucide="arrow-up-right"></i></a>
             </div>
           </div>
@@ -419,6 +419,6 @@
     <iframe id="detail-frame" class="idx-dialog__frame" title="Chi tiết biểu đồ"></iframe>
   </dialog>
 
-  <script src="js/mold-dashboard.js?v=20261228-3"></script>
+  <script src="js/mold-dashboard.js?v=20261228-4"></script>
 </body>
 </html>

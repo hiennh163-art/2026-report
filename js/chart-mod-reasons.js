@@ -8,8 +8,8 @@
     const unattributed = s.modTotal - (s.modMoldRoom + s.modEngActual + s.modOther);
 
     CS.stats(document.getElementById('detail-stats'), [
-      { label: 'Tổng sửa đổi (Cột M)', value: String(s.modTotal), unit: 'lượt', note: 'Dòng M41 = 142' },
-      { label: 'Nguyên nhân: Kỹ thuật', value: String(s.modEngActual), unit: 'lượt', note: 'O41 lỗi text -> giá trị đúng = 30' },
+      { label: 'Tổng sửa đổi (Cột M)', value: String(s.modTotal), unit: 'lượt', note: 'Dòng M43 = 142' },
+      { label: 'Nguyên nhân: Kỹ thuật', value: String(s.modEngActual), unit: 'lượt', note: '=SUM(O3:O41) = 30 (đã sửa lỗi)' },
       { label: 'Xưởng khuôn / Khác', value: `${s.modMoldRoom} / ${s.modOther}`, unit: 'lượt', note: 'Cột N = 17 · Cột P = 5' },
       { label: 'KH yêu cầu (客户改模)', value: String(s.custTmTotal), unit: 'lượt', note: 'Cột R = 27 · SV061 chiếm 20' }
     ]);

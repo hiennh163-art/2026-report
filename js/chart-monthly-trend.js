@@ -13,8 +13,8 @@
 
     if (mode === 'COMPARE_2026') {
       series = [
-        { name: 'Sheet "2026" (Tổng 122 bộ)', type: 'column', data: s5 },
-        { name: 'Sheet 1 / by BU (Tổng 115 bộ)', type: 'column', data: s1 }
+        { name: 'Sheet "2026" (T1–T12 = 127)', type: 'column', data: s5 },
+        { name: 'Sheet 1 / by BU (127, Δ = 0)', type: 'column', data: s1 }
       ];
       colors = ['#4F46E5', '#0D9488'];
       stroke = { width: [0, 0] };
@@ -25,8 +25,8 @@
       const c1 = s1.map((v) => (a1 += v));
       series = [
         { name: 'Sheet "2026" / tháng', type: 'column', data: s5 },
-        { name: 'Lũy kế Sheet "2026"', type: 'line', data: c5 },
-        { name: 'Lũy kế Sheet 1 (115)', type: 'line', data: c1 }
+        { name: 'Lũy kế Sheet "2026" (127)', type: 'line', data: c5 },
+        { name: 'Lũy kế Sheet 1 (127)', type: 'line', data: c1 }
       ];
       colors = ['#C7D2FE', '#4F46E5', '#0D9488'];
       stroke = { width: [0, 3, 2.5], dashArray: [0, 0, 5], curve: 'smooth' };
@@ -40,7 +40,7 @@
         { name: '2023 (71 bộ)', type: 'line', data: D.monthlyByYear['2023'] },
         { name: '2024 (116 bộ)', type: 'line', data: D.monthlyByYear['2024'] },
         { name: '2025 (101 bộ)', type: 'line', data: D.monthlyByYear['2025'] },
-        { name: '2026 Sheet 5 (122 bộ)', type: 'column', data: s5 }
+        { name: '2026 T1–T12 (127 + 1 Pend)', type: 'column', data: s5 }
       ];
       colors = ['#94A3B8', '#0EA5E9', '#F59E0B', '#0D9488', '#4F46E5'];
       stroke = { width: [2, 2, 2, 2.5, 0], curve: 'smooth' };
@@ -97,16 +97,16 @@
     document.getElementById('tbl-foot').innerHTML = `<tr>
       <td class="center">TỔNG</td>
       <td class="num">13</td><td class="num">71</td><td class="num">116</td><td class="num">101</td>
-      <td class="num">115</td><td class="num">122</td><td class="num">122</td><td class="num">+7</td>
+      <td class="num">127</td><td class="num">127</td><td class="num">127 (+1 Pend)</td><td class="num">0</td>
     </tr>`;
   }
 
   CS.ready(() => {
     CS.stats(document.getElementById('detail-stats'), [
-      { label: '2026 (Sheet "2026")', value: '122', unit: 'bộ', note: '37 dự án' },
-      { label: '2026 (Sheet 1 / by BU)', value: '115', unit: 'bộ', note: 'Chênh −7 bộ (T11–T12)' },
-      { label: 'Tháng cao điểm 2026', value: 'T2 (31)', unit: 'bộ', note: 'Tiếp theo T9 (30 bộ)' },
-      { label: 'Năm 2025 (cùng kỳ)', value: '101', unit: 'bộ', delta: { text: '+20,8%', dir: 1, good: true }, note: 'So sánh 122 vs 101' }
+      { label: '2026 (Tổng gồm Pending)', value: '128', unit: 'bộ', note: '39 dự án (Δ = 0)' },
+      { label: 'Có lịch T1–T12', value: '127', unit: 'bộ', note: 'Pending: 1 bộ (Q20584)' },
+      { label: 'Tháng cao điểm 2026', value: 'T2 (30)', unit: 'bộ', note: 'T9: 27 bộ · T10: 22 bộ' },
+      { label: 'Năm 2025 (cùng kỳ)', value: '101', unit: 'bộ', delta: { text: '+26,7%', dir: 1, good: true }, note: 'So sánh 128 vs 101' }
     ]);
     document.querySelectorAll('[data-mode]').forEach((b) => {
       b.addEventListener('click', () => {

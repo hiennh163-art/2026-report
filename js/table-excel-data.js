@@ -49,25 +49,26 @@
         <td class="num"><b>${y.monthlyTotal}</b></td><td class="num"><b>${y.buTotal}</b></td>
       </tr>`).join('')}</tbody></table>`;
     } else if (activeTab === 'S2') {
-      count.textContent = '5 nhóm BU (Sheet "by BU" — 10/2026)';
+      count.textContent = '5 nhóm BU (Sheet "by BU" — 12/2026, Δ = 0)';
       wrap.innerHTML = `<table class="mold-table"><thead><tr>
         <th>Khách hàng</th><th class="num">VN (CY)</th><th class="num">DG</th>
         <th class="num">New</th><th class="num">DT</th><th class="num">Tổng (Bảng 1)</th>
         <th class="num">T1</th><th class="num">T2</th><th class="num">T4</th><th class="num">T5</th>
-        <th class="num">T6</th><th class="num">T7</th><th class="num">T8</th><th class="num">T9</th><th class="num">T10</th><th class="num">T11</th>
+        <th class="num">T6</th><th class="num">T7</th><th class="num">T8</th><th class="num">T9</th><th class="num">T10</th><th class="num">T11</th><th class="num">T12</th><th class="num">Pend</th>
       </tr></thead><tbody>${D.byBU.table1.map((r) => {
         const key = r.bu.startsWith('Khác') ? 'Other' : r.bu;
         const m = D.byBU.monthlyByBU[key] || new Array(12).fill(0);
+        const pd = (D.byBU.pendingByBU && D.byBU.pendingByBU[key]) || 0;
         return `<tr>
           <td><b>${CS.esc(r.bu)}</b></td>
           <td class="num">${r.vn}</td><td class="num">${r.dg}</td><td class="num">${r.newQty}</td><td class="num">${r.dtQty}</td><td class="num"><b>${r.total}</b></td>
           <td class="num">${m[0]}</td><td class="num">${m[1]}</td><td class="num">${m[3]}</td><td class="num">${m[4]}</td>
-          <td class="num">${m[5]}</td><td class="num">${m[6]}</td><td class="num">${m[7]}</td><td class="num">${m[8]}</td><td class="num">${m[9]}</td><td class="num">${m[10]}</td>
+          <td class="num">${m[5]}</td><td class="num">${m[6]}</td><td class="num">${m[7]}</td><td class="num">${m[8]}</td><td class="num">${m[9]}</td><td class="num">${m[10]}</td><td class="num">${m[11]}</td><td class="num">${pd}</td>
         </tr>`;
       }).join('')}</tbody><tfoot><tr>
-        <td>TỔNG CỘNG</td><td class="num">81</td><td class="num">33</td><td class="num">82</td><td class="num">32</td><td class="num">114</td>
+        <td>TỔNG CỘNG</td><td class="num">95</td><td class="num">33</td><td class="num">91</td><td class="num">37</td><td class="num">128</td>
         <td class="num">3</td><td class="num">30</td><td class="num">2</td><td class="num">1</td>
-        <td class="num">6</td><td class="num">6</td><td class="num">17</td><td class="num">27</td><td class="num">22</td><td class="num">1</td>
+        <td class="num">6</td><td class="num">6</td><td class="num">17</td><td class="num">27</td><td class="num">22</td><td class="num">10</td><td class="num">3</td><td class="num">1</td>
       </tr></tfoot></table>`;
     } else if (activeTab === 'S3') {
       count.textContent = 'Sheet "TM Status"';

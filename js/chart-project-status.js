@@ -2,13 +2,13 @@
   'use strict';
   const D = window.MoldDataset;
   const CS = window.ChartSystem;
-  const order = ['MP', 'PP', 'QB', 'EB', 'T0-TN', 'Processing'];
-  const palette = ['#10B981', '#0EA5E9', '#4F46E5', '#F59E0B', '#A855F7', '#64748B'];
+  const order = ['MP', 'PP', 'QB', 'EB', 'ESB', 'T1', 'Processing', 'DFM'];
+  const palette = ['#10B981', '#0EA5E9', '#4F46E5', '#F59E0B', '#F97316', '#A855F7', '#64748B', '#E11D48'];
   let activeStatus = 'ALL';
 
   function renderTable(st) {
     const rows = st === 'ALL' ? D.projects : D.projects.filter((p) => p.status === st);
-    document.getElementById('tbl-sub').textContent = st === 'ALL' ? 'Toàn bộ 37 dự án' : `Đang lọc trạng thái: ${st} (${rows.length} dự án)`;
+    document.getElementById('tbl-sub').textContent = st === 'ALL' ? `Toàn bộ ${D.projects.length} dự án (128 bộ)` : `Đang lọc trạng thái: ${st} (${rows.length} dự án)`;
     document.getElementById('tbl-body').innerHTML = rows.map((p) => `
       <tr>
         <td class="center">${CS.esc(p.seq)}</td>
@@ -41,8 +41,8 @@
     CS.stats(document.getElementById('detail-stats'), [
       { label: 'Đã lên MP', value: `${map.MP.sets} bộ`, note: `${map.MP.proj} dự án (${((map.MP.sets / total) * 100).toFixed(1)}%)` },
       { label: 'Giai đoạn PP / QB', value: `${map.PP.sets + map.QB.sets} bộ`, note: `${map.PP.proj + map.QB.proj} dự án` },
-      { label: 'Giai đoạn EB / T0-TN', value: `${map.EB.sets + map['T0-TN'].sets} bộ`, note: `${map.EB.proj + map['T0-TN'].proj} dự án` },
-      { label: 'Đang gia công (Processing)', value: `${map.Processing.sets} bộ`, note: `${map.Processing.proj} dự án` }
+      { label: 'EB / ESB / T1', value: `${map.EB.sets + map.ESB.sets + map.T1.sets} bộ`, note: `${map.EB.proj + map.ESB.proj + map.T1.proj} dự án` },
+      { label: 'Processing / DFM', value: `${map.Processing.sets + map.DFM.sets} bộ`, note: `${map.Processing.proj + map.DFM.proj} dự án` }
     ]);
 
     const chart = new ApexCharts(document.getElementById('detail-chart'), CS.apex({
@@ -65,7 +65,7 @@
             labels: {
               show: true,
               value: { fontSize: '26px', fontWeight: 800, formatter: (v) => `${v} bộ` },
-              total: { show: true, label: '37 dự án', formatter: () => `${total} bộ` }
+              total: { show: true, label: '39 dự án', formatter: () => `${total} bộ` }
             }
           }
         }
@@ -76,7 +76,7 @@
     const side = document.getElementById('side-list');
     side.innerHTML = `<button type="button" class="detail-row-item active" data-st="ALL">
       <span class="detail-dot" style="background:#0F172A"></span>
-      <div><div class="detail-item-title">Tất cả trạng thái</div><div class="detail-item-sub">37 dự án · VN 90 · DG 32</div></div>
+      <div><div class="detail-item-title">Tất cả trạng thái</div><div class="detail-item-sub">39 dự án · VN 95 · DG 33</div></div>
       <span class="detail-item-val">${total} bộ</span>
     </button>` + labels.map((k, i) => `
       <button type="button" class="detail-row-item" data-st="${k}">

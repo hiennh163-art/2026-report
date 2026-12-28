@@ -20,7 +20,7 @@
     const totalVal = ranked.reduce((s, r) => s + (r[metric] || 0), 0);
 
     CS.stats(document.getElementById('detail-stats'), [
-      { label: 'Dự án có số liệu', value: String(ranked.length), unit: '/ 37 DA', note: m.label },
+      { label: 'Dự án có số liệu', value: String(ranked.length), unit: '/ 39 DA', note: m.label },
       { label: 'Tổng giá trị chỉ tiêu', value: CS.fmt.num(totalVal), unit: m.unit, note: 'Toàn bộ Sheet "2026"' },
       { label: 'Hạng #1', value: top15[0] ? top15[0].project : '—', note: top15[0] ? `${top15[0][metric]} ${m.unit} (${top15[0].customer})` : '' },
       { label: 'Top 5 chiếm', value: `${totalVal ? ((top15.slice(0, 5).reduce((s, r) => s + r[metric], 0) / totalVal) * 100).toFixed(1) : 0}%`, note: 'Mức độ tập trung' }

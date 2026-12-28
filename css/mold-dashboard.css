@@ -234,8 +234,11 @@
 .st-pp { background: #dbeafe; color: #1e40af; }
 .st-qb { background: #e0e7ff; color: #3730a3; }
 .st-eb { background: #fef3c7; color: #92400e; }
+.st-esb { background: #ffedd5; color: #9a3412; }
+.st-t1 { background: #f3e8ff; color: #6b21a8; }
 .st-t0 { background: #f3e8ff; color: #6b21a8; }
-.st-proc { background: #f1f5f9; color: #334155; }
+.st-proc { background: #e2e8f0; color: #334155; }
+.st-dfm { background: #fce7f3; color: #9d174d; }
 
 .type-new { background: #e0f2fe; color: #075985; }
 .type-dt { background: #fce7f3; color: #9d174d; }
@@ -257,6 +260,7 @@
 }
 
 .audit-item--high { border-left-color: #e11d48; background: #fffbfb; }
+.audit-item--ok { border-left-color: #10b981; background: #f8fdfa; }
 
 .audit-item__title {
   font-size: 0.8rem;

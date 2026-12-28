@@ -8,12 +8,12 @@
     CS.stats(document.getElementById('detail-stats'), [
       { label: 'T0 đúng hạn (2026)', value: `${s.t0OnTimeAvg}%`, note: '2024: 95% · 2025: 46%*' },
       { label: 'T0 FAI đạt (2026)', value: `${s.t0FaiAvg}%`, note: '2024: 71% · 2025: 86%' },
-      { label: 'Sửa khuôn đúng hạn', value: `${s.modOnTimeAvg}%`, note: 'Trung bình dòng Q41' },
-      { label: 'KH改模 đúng hạn', value: `${s.custTmOnTimeAvg}%`, note: 'Trung bình dòng S41 (R3:R20)' }
+      { label: 'Sửa khuôn đúng hạn', value: `${s.modOnTimeAvg}%`, note: 'Trung bình dòng Q43' },
+      { label: 'KH改模 đúng hạn', value: `${s.custTmOnTimeAvg}%`, note: 'Trung bình dòng S43 (R3:R41)' }
     ]);
 
     const vals = [s.modOnTimeAvg, s.custTmOnTimeAvg, s.t0OnTimeAvg, s.t0FaiAvg];
-    const lbls = ['Sửa khuôn đúng hạn (Q41)', 'KH改模 đúng hạn (S41)', 'T0 đúng hạn (K41)', 'T0 FAI đạt (L41)'];
+    const lbls = ['Sửa khuôn đúng hạn (Q43)', 'KH改模 đúng hạn (S43)', 'T0 đúng hạn (K43)', 'T0 FAI đạt (L43)'];
     const cols = ['#10B981', '#0D9488', '#4F46E5', '#F59E0B'];
 
     const chart = new ApexCharts(document.getElementById('detail-chart'), CS.apex({

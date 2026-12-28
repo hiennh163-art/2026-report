@@ -25,7 +25,10 @@
     if (s === 'PP') return 'st-pp';
     if (s === 'QB') return 'st-qb';
     if (s === 'EB') return 'st-eb';
+    if (s === 'ESB') return 'st-esb';
+    if (s === 'T1') return 'st-t1';
     if (s.includes('T0')) return 'st-t0';
+    if (s === 'DFM') return 'st-dfm';
     return 'st-proc';
   }
 
@@ -61,7 +64,7 @@
     const custSel = document.getElementById('filter-customer');
     const stSel = document.getElementById('filter-status');
     const customers = [...new Set(D.projects.map((p) => p.customer))].sort();
-    const statuses = ['MP', 'PP', 'QB', 'EB', 'T0-TN', 'Processing'];
+    const statuses = ['MP', 'PP', 'QB', 'EB', 'ESB', 'T1', 'Processing', 'DFM'];
     customers.forEach((c) => {
       const opt = document.createElement('option');
       opt.value = c;
@@ -99,7 +102,7 @@
     document.getElementById('kpi-new-dt').textContent = `${newQ} / ${dtQ}`;
     const newPct = total ? Math.round((newQ / total) * 1000) / 10 : 0;
     document.getElementById('kpi-new-dt-meta').innerHTML =
-      `<span class="kpi-chip kpi-chip--green">New ${CS.fmt.pct(newPct, 1)}</span><span>Sheet "2026" (by BU: 82/32)</span>`;
+      `<span class="kpi-chip kpi-chip--green">New ${CS.fmt.pct(newPct, 1)}</span><span>Đồng bộ by BU & Sheet 2026 (Δ=0)</span>`;
 
     document.getElementById('kpi-mp-t0').textContent = t0Avg !== null ? CS.fmt.pct(t0Avg, 1) : '—';
     document.getElementById('kpi-mp-meta').innerHTML =
@@ -147,7 +150,7 @@
       series = [
         { name: '2024 (116 bộ)', type: 'line', data: D.monthlyByYear['2024'] },
         { name: '2025 (101 bộ)', type: 'line', data: D.monthlyByYear['2025'] },
-        { name: '2026 - Sheet 2026 (122 bộ)', type: 'column', data: D.monthlyByYear['2026_S5'] }
+        { name: '2026 T1–T12 (127 + 1 Pend)', type: 'column', data: D.monthlyByYear['2026_S5'] }
       ];
     }
 
@@ -188,7 +191,7 @@
       cats = D.byBU.table1.map((r) => r.bu);
       vnData = D.byBU.table1.map((r) => r.vn);
       dgData = D.byBU.table1.map((r) => r.dg);
-      titleSub = 'Sheet "by BU" (10/2026) — Tổng 114 bộ: VN 81 | DG 33 (New 82 | DT 32)';
+      titleSub = 'Sheet "by BU" (12/2026) — Tổng 128 bộ: VN 95 | DG 33 (New 91 | DT 37)';
     } else {
       const map = {};
       rows.forEach((p) => {
@@ -232,8 +235,8 @@
   function renderStatusDonut(rows) {
     destroyChart('status');
     const el = document.getElementById('chart-status');
-    const order = ['MP', 'PP', 'QB', 'EB', 'T0-TN', 'Processing'];
-    const palette = ['#10B981', '#0EA5E9', '#4F46E5', '#F59E0B', '#A855F7', '#64748B'];
+    const order = ['MP', 'PP', 'QB', 'EB', 'ESB', 'T1', 'Processing', 'DFM'];
+    const palette = ['#10B981', '#0EA5E9', '#4F46E5', '#F59E0B', '#F97316', '#A855F7', '#64748B', '#E11D48'];
     const map = {};
     order.forEach((o) => { map[o] = { proj: 0, sets: 0 }; });
     rows.forEach((p) => {
@@ -384,8 +387,8 @@
   function renderAuditNotes() {
     const wrap = document.getElementById('audit-notes-wrap');
     wrap.innerHTML = D.auditNotes.map((n) => `
-      <div class="audit-item ${n.level === 'high' ? 'audit-item--high' : ''}">
-        <div class="audit-item__title">${n.level === 'high' ? '⚠' : 'ℹ'} ${CS.esc(n.title)}</div>
+      <div class="audit-item ${n.level === 'high' ? 'audit-item--high' : n.level === 'ok' ? 'audit-item--ok' : ''}">
+        <div class="audit-item__title">${n.level === 'high' ? '⚠' : n.level === 'ok' ? '✅' : 'ℹ'} ${CS.esc(n.title)}</div>
         <div class="audit-item__desc">${CS.esc(n.detail)}</div>
       </div>`).join('');
   }
@@ -495,7 +498,7 @@
         const url = btn.getAttribute('data-open-page');
         title.textContent = btn.getAttribute('data-title') || 'Chi tiết phân tích';
         fullLink.href = url;
-        frame.src = `${url}?embed=1&v=20261228-3`;
+        frame.src = `${url}?embed=1&v=20261228-4`;
         dlg.showModal();
         document.body.classList.add('idx-dialog-open');
       });
