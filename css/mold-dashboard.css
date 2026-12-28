@@ -632,7 +632,10 @@
   border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 5px;
   padding: 1px 5px;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .insight-target-tag {
